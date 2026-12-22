@@ -6,14 +6,25 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
+    "@astryxdesign/core": "^0.7.32",
+    "@astryxdesign/theme-neutral": "^0.7.32",
+    "@stylexjs/stylex": "^0.19.2",
+    "lucide-react": "^1.95.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "^0.7.32",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

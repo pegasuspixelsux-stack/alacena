@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+
+# third-party agent skills; reinstall with: npx skills add emilkowalski/skills (see skills-lock.json)
+/.claude/skills/

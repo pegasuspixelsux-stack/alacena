@@ -1,26 +1,149 @@
-@import "tailwindcss";
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@media print {
+  html,
+  body {
+    background: white !important;
   }
 }
 
+/* Brand tokens. Unlayered, so they win over the Astryx theme layer. */
+:root,
+[data-astryx-theme] {
+  color-scheme: light;
+
+  --brand-ink: #0f172a;
+  --brand-action: #111827;
+  --brand-green: #2ec46b;
+  --brand-green-text: #15803d;
+  --brand-green-soft: #e7f8ee;
+  --brand-canvas: #f8f9fa;
+  --brand-surface: #ffffff;
+  --brand-muted: #586174;
+  --brand-line: #e6e8ec;
+  --brand-amber: #f5a524;
+  --brand-slate: #94a3b8;
+
+  --color-text-primary: var(--brand-ink);
+  --color-accent: var(--brand-green);
+  --color-on-accent: var(--brand-ink);
+  --color-text-accent: var(--brand-green-text);
+  --color-icon-accent: var(--brand-green-text);
+  --color-accent-muted: var(--brand-green-soft);
+  --color-background-body: var(--brand-canvas);
+  --color-background-surface: var(--brand-surface);
+  --color-background-card: var(--brand-surface);
+
+  --font-family-body: var(--font-jakarta), system-ui, sans-serif;
+  --font-family-heading: var(--font-jakarta), system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@theme inline {
+  --color-ink: var(--brand-ink);
+  --color-action: var(--brand-action);
+  --color-brand: var(--brand-green);
+  --color-brand-text: var(--brand-green-text);
+  --color-brand-soft: var(--brand-green-soft);
+  --color-canvas: var(--brand-canvas);
+  --color-card: var(--brand-surface);
+  --color-quiet: var(--brand-muted);
+  --color-line: var(--brand-line);
+  --color-star: var(--brand-amber);
+  --color-slate-link: var(--brand-slate);
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-float: 0 12px 28px -10px rgb(15 23 42 / 0.35);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+body {
+  background: var(--brand-canvas);
+  color: var(--brand-ink);
+  font-family: var(--font-family-body);
+}
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="tab"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+:focus-visible {
+  outline: 2px solid var(--brand-green-text);
+  outline-offset: 2px;
+}
+/* The theme colors headings dark; on the navy header they follow the surface. */
+.on-dark h1,
+.on-dark h2 {
+  color: inherit;
+}
+.on-dark :focus-visible {
+  outline-color: var(--brand-green);
+}
+
+.press {
+  transition: transform 140ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.96);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: clip;
+}
+.sheet::backdrop {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press {
+    transition: none;
+  }
 }

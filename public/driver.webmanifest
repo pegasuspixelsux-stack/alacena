@@ -1,0 +1,30 @@
+{
+  "id": "/driver",
+  "name": "Alacena Choferes",
+  "short_name": "Choferes",
+  "description": "Acepta, entrega y revisa tus ganancias.",
+  "lang": "es",
+  "start_url": "/driver",
+  "scope": "/driver",
+  "display": "standalone",
+  "theme_color": "#0F172A",
+  "background_color": "#F8F9FA",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
