@@ -15,7 +15,8 @@ import { useToday } from "@/lib/use-today";
 export default function InteligenciaPage() {
   const store = useStore();
   const [range, setRange] = useState<RangeId>("30d");
-  const data = analyze(store, range, useToday());
+  const today = useToday();
+  const data = analyze(store, range, today);
   const top = data.products.slice(0, 6).filter((p) => p.units > 0);
   const category = (id: string) => categories.find((c) => c.id === id)?.label ?? id;
   const kpis = [
@@ -24,6 +25,10 @@ export default function InteligenciaPage() {
     { label: "Ticket Promedio", value: formatMoney(data.ticket), note: "Ventas por pedido" },
     { label: "Total Liquidado a Choferes", value: formatMoney(data.paid), note: "Días ya pagados" },
   ];
+
+  // Browser only: the figures depend on today's date, and Recharts draws random ids,
+  // neither of which Next allows while prerendering.
+  if (!today) return <AdminTitle>Inteligencia</AdminTitle>;
 
   return (
     <>
