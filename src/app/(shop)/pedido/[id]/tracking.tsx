@@ -64,7 +64,7 @@ export function Tracking({ id }: { id: string }) {
             </section>
 
             <section aria-label="Estado" className="on-dark rounded-2xl bg-brand p-5 text-card shadow-card">
-              <p className="mb-5 inline-block rounded-full bg-cta px-3 py-1 text-xs font-bold text-card">{statusLabel[order.status]}</p>
+              <p className="mb-5 inline-block rounded-full bg-sun px-3 py-1 text-xs font-bold text-ink">{statusLabel[order.status]}</p>
               {order.status === "problema" && <p className="mb-5 text-sm font-semibold">{order.issueReason}</p>}
           <ol>
             {steps.map((step, index) => {
@@ -75,7 +75,7 @@ export function Tracking({ id }: { id: string }) {
                   <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-full ${done ? "bg-bright" : "border-2 border-card/40"}`}>
                     {done && <Check size={14} strokeWidth={3} className="text-ink" />}
                   </span>
-                  <span className={`text-sm font-semibold ${done ? "" : "text-card/70"}`}>{step}</span>
+                  <span className={`text-sm font-semibold ${done ? "" : "text-card/80"}`}>{step}</span>
                 </li>
               );
             })}

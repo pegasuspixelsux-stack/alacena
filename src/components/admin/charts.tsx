@@ -4,8 +4,8 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, Respons
 import { panel } from "@/components/admin/ui";
 
 export const BRAND = "var(--color-brand)";
-export const ORANGE = "var(--accent-orange)";
-export const SAND = "var(--chart-sand)";
+export const BRICK = "var(--cta)";
+export const SOFT = "var(--chart-soft)";
 const axis = { fontSize: 12, fill: "var(--color-quiet)" };
 const tooltip = { borderRadius: 12, border: "1px solid var(--color-line)", fontSize: 13 };
 

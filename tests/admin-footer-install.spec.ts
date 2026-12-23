@@ -30,7 +30,7 @@ for (const viewport of viewports) {
     await open(page, "/");
 
     const footer = page.getByRole("contentinfo");
-    await expect(footer).toHaveCSS("background-color", "rgb(27, 77, 62)");
+    await expect(footer).toHaveCSS("background-color", "rgb(50, 11, 142)");
     const links = await footer.getByRole("link").evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
     for (const label of ["Centro de Ayuda", "Preguntas Frecuentes", "Contacto / WhatsApp", "Términos y Condiciones", "Política de Privacidad", "Acceso Mayoristas", "Inscribirse como Mayorista", "Inscribirse como Chofer", "Instalar Acceso Directo (Choferes)"]) {
       await expect(footer.getByRole("link", { name: label })).toBeVisible();

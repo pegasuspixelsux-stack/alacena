@@ -51,8 +51,8 @@ export function Footer() {
     <footer className="on-dark bg-brand text-card">
       <div className={`${container} grid grid-cols-2 gap-x-4 gap-y-8 pt-10 pb-8 lg:grid-cols-4 lg:gap-x-8`}>
         <div className="col-span-2 lg:col-span-1">
-          <p className="flex items-center gap-2 text-xl font-extrabold text-sun">
-            <ShoppingBag size={24} strokeWidth={2.5} aria-hidden />
+          <p className="flex items-center gap-2 text-xl font-extrabold text-logo">
+            <ShoppingBag size={24} strokeWidth={2.5} aria-hidden className="text-card" />
             {storeName}
           </p>
           <p className="mt-3 text-sm text-footer-link">{storeConfig.tagline}</p>
@@ -60,7 +60,7 @@ export function Footer() {
             <li className="flex min-h-9 items-center gap-2"><Phone size={16} />{storeConfig.supportPhone}</li>
             <li className="flex min-h-9 items-center gap-2"><Mail size={16} />{storeConfig.supportEmail}</li>
           </ul>
-          <a href={whatsapp} className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-card hover:bg-cta-hover">
+          <a href={whatsapp} className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-sun px-4 text-sm font-bold text-ink hover:bg-card">
             <MessageCircle size={18} />
             Escríbenos
           </a>

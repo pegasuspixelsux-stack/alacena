@@ -37,15 +37,15 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
     (o) => o.status !== "entregado" && (deviceOrderIds.includes(o.id) || (account && o.customerId === account.id)),
   );
 
-  // The home header is dark brown; every other screen keeps the cream one.
+  // The home header is royal blue like the footer; every other screen keeps the light one.
   const isHome = active === "inicio";
   const chip = isHome ? "bg-card/10" : "bg-sand";
 
   return (
-    <header className={`pt-[env(safe-area-inset-top,0px)] ${isHome ? "on-dark bg-brown text-card" : "border-b border-line bg-canvas"} ${showOnMobile ? "" : "hidden md:block"}`}>
+    <header className={`pt-[env(safe-area-inset-top,0px)] ${isHome ? "on-dark bg-brand text-card" : "border-b border-line bg-canvas"} ${showOnMobile ? "" : "hidden md:block"}`}>
       <div className={`${container} flex flex-wrap items-center gap-x-3 gap-y-3 py-4 lg:gap-x-6`}>
-        <Link href="/" className={`flex min-w-0 items-center gap-2 text-2xl font-extrabold tracking-tight ${isHome ? "text-sun" : "text-cta"}`}>
-          <ShoppingBag size={26} strokeWidth={2.5} aria-hidden className="shrink-0" />
+        <Link href="/" className={`flex min-w-0 items-center gap-2 text-2xl font-extrabold tracking-tight text-logo`}>
+          <ShoppingBag size={26} strokeWidth={2.5} aria-hidden className={`shrink-0 ${isHome ? "text-card" : ""}`} />
           <span className="truncate">{storeName}</span>
         </Link>
 
@@ -61,7 +61,7 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
           {activeOrders.length > 0 && (
             <button type="button" aria-label={`Notificaciones: ${activeOrders.length}`} onClick={() => setPanel("avisos")} className={`${round} ${chip}`}>
               <Bell size={20} />
-              <span className="absolute top-2 right-2 size-2.5 rounded-full bg-cta" />
+              <span className={`absolute top-2 right-2 size-2.5 rounded-full ${isHome ? "bg-sun" : "bg-cta"}`} />
             </button>
           )}
           {account ? (
@@ -74,7 +74,7 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
           ) : (
             <Link href="/login" className={`press rounded-full ${chip} px-4 py-2.5 text-sm font-semibold`}>Ingresar</Link>
           )}
-          <button type="button" aria-label={`Abrir carrito: ${count}`} onClick={onCart} className="press hidden h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-card hover:bg-cta-hover md:flex">
+          <button type="button" aria-label={`Abrir carrito: ${count}`} onClick={onCart} className={`press hidden h-11 items-center gap-2 rounded-full px-4 text-sm font-bold md:flex ${isHome ? "bg-sun text-ink hover:bg-card" : "bg-cta text-card hover:bg-cta-hover"}`}>
             <ShoppingCart size={18} />
             <span className="tabular-nums">{count}</span>
             <span className="tabular-nums">{formatMoney(subtotal)}</span>
@@ -90,7 +90,7 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
               if (active !== "inicio" && active !== "productos") router.push("/productos");
             }}
           >
-            <label className="flex h-12 items-center gap-3 rounded-full bg-sand px-4 text-quiet focus-within:ring-2 focus-within:ring-brand">
+            <label className="flex h-12 items-center gap-3 rounded-full border border-line bg-card px-4 text-quiet focus-within:ring-2 focus-within:ring-brand">
               <Search size={18} />
               <span className="sr-only">Buscar productos</span>
               <input type="search" enterKeyHint="search" value={query} onChange={(e) => setSearch(e.target.value)} placeholder="Busca café, frutas, carnes…" className="w-full min-w-0 bg-transparent text-ink outline-none" />

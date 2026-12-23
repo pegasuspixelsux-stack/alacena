@@ -20,37 +20,36 @@
 [data-astryx-theme] {
   color-scheme: light;
 
-  --brand-green: #1b4d3e;
-  --brand-green-hover: #143b2f;
-  --accent-orange: #f06423;
-  --accent-orange-hover: #d9531a;
-  /* Buttons and orange text: deep enough for white text and for reading on white (5.2:1). */
-  --accent-orange-strong: #c2410c;
-  --accent-orange-strong-hover: #9f350a;
-  --brand-yellow: #ffd21f;
-  --accent-orange-soft: #fdece3;
-  --bg-cream: #faf7f2;
-  --surface-sand: #f2ece1;
-  --surface-brown: #3b2a20;
+  /* Palette: fire red, indigo bloom, vivid royal, electric sapphire, sky aqua. */
+  --brand: #320b8e; /* royal 700 */
+  --brand-hover: #21075f; /* royal 800 */
+  --cta: #c8102e; /* fire red: white text 5.9:1 */
+  --cta-hover: #9e0c24; /* deep fire red */
+  --cta-soft: #fde8ea; /* pale fire red */
+  --highlight: #71d5f4; /* aqua 300: logo, icons and buttons on royal */
+  --bg-page: #eee7fd; /* royal 50 */
+  --surface-tint: #ddd0fb; /* royal 100 */
   --surface-white: #ffffff;
-  --text-primary: #1e2421;
-  --text-muted: #6b726e;
-  --line: #e8e0d2;
-  --footer-link: #e2dfd9;
-  --chart-sand: #d9cbb8;
-  --star: #f5a524;
+  --text-primary: #0c0221; /* royal 950 */
+  --text-muted: #3c0561; /* indigo 800 */
+  --line: #ddd0fb; /* royal 100 */
+  --footer-link: #ddd0fb; /* royal 100 */
+  --chart-soft: #baa0f8; /* royal 200 */
+  --star: #e8262e; /* bright fire red */
+  --logo-red: #c8102e; /* wordmark on light surfaces */
+  --logo-red-on-dark: #ff6b6b; /* wordmark on royal */
 
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-muted);
   --color-icon-primary: var(--text-primary);
   --color-icon-secondary: var(--text-muted);
   --color-border: var(--line);
-  --color-accent: var(--accent-orange-strong);
+  --color-accent: var(--cta);
   --color-on-accent: var(--surface-white);
-  --color-text-accent: var(--brand-green);
-  --color-icon-accent: var(--brand-green);
-  --color-accent-muted: var(--accent-orange-soft);
-  --color-background-body: var(--bg-cream);
+  --color-text-accent: var(--brand);
+  --color-icon-accent: var(--brand);
+  --color-accent-muted: var(--cta-soft);
+  --color-background-body: var(--bg-page);
   --color-background-surface: var(--surface-white);
   --color-background-card: var(--surface-white);
 
@@ -63,20 +62,20 @@
 
 @theme inline {
   --color-ink: var(--text-primary);
-  --color-brand: var(--brand-green);
-  --color-brand-hover: var(--brand-green-hover);
-  --color-cta: var(--accent-orange-strong);
-  --color-cta-hover: var(--accent-orange-strong-hover);
-  --color-bright: var(--accent-orange);
-  --color-sun: var(--brand-yellow);
-  --color-cta-soft: var(--accent-orange-soft);
-  --color-canvas: var(--bg-cream);
-  --color-sand: var(--surface-sand);
-  --color-brown: var(--surface-brown);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-bright: var(--highlight);
+  --color-sun: var(--highlight);
+  --color-cta-soft: var(--cta-soft);
+  --color-canvas: var(--bg-page);
+  --color-sand: var(--surface-tint);
   --color-card: var(--surface-white);
   --color-quiet: var(--text-muted);
   --color-line: var(--line);
   --color-star: var(--star);
+  --color-logo: var(--logo-red);
   --color-footer-link: var(--footer-link);
   --shadow-card: 0 1px 2px rgb(30 36 33 / 0.05), 0 8px 24px -12px rgb(30 36 33 / 0.12);
   --shadow-float: 0 12px 28px -10px rgb(30 36 33 / 0.3);
@@ -92,7 +91,7 @@ body {
   overflow-x: clip;
 }
 body {
-  background: var(--bg-cream);
+  background: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-family-body);
 }
@@ -119,7 +118,7 @@ button,
   -webkit-user-select: none;
 }
 :focus-visible {
-  outline: 2px solid var(--brand-green);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 /* The theme colors headings dark; on green surfaces they follow the surface. */
@@ -128,7 +127,16 @@ button,
   color: inherit;
 }
 .on-dark :focus-visible {
-  outline-color: var(--accent-orange);
+  outline-color: var(--highlight);
+}
+/* Red barely separates from royal, so buttons on royal turn aqua with dark text. */
+.cta-on-brand {
+  --color-accent: var(--highlight);
+  --color-on-accent: var(--text-primary);
+}
+/* Unlayered so it wins over the text-logo utility on dark surfaces. */
+.on-dark .text-logo {
+  color: var(--logo-red-on-dark);
 }
 /* The pick list prints in black ink only, whatever the theme colors headings. */
 @media print {

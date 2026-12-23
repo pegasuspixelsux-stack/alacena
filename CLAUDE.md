@@ -12,7 +12,7 @@ Where these rules disagree with a skill or with the generated block in `.claude/
 - Pre-built CSS plus theme provider. No StyleX build plugin, Babel or PostCSS setup.
 - Brand tokens are CSS custom properties in `src/app/globals.css`. No literal colors in components. Override with `className` and Tailwind; don't wrap or fork components.
 - Layout may use semantic HTML with Tailwind: the Astryx "no div" and "start from a template" rules do not apply to this bespoke mobile design.
-- Palette: forest `brand` (structure, hero, footer, active nav) with white text; orange `cta` (actions, prices; `#C2410C`) with white text. `bright` (`#F06423`, only 3.2:1 with white) is for icons, lines and charts, never behind or as small text. `sun` yellow is the logo on dark surfaces. Dark brown `brown` is the home header. Cream page, `sand` tiles and search, `cta-soft` badges.
+- Palette (fire red, indigo bloom, vivid royal, electric sapphire, sky aqua): `brand` royal 700 (structure, hero, footer, active nav) with white text; `cta` fire red `#C8102E` (actions, prices) with white text. Red on royal barely separates, so on `brand` surfaces buttons are `sun` aqua with `ink` text (`cta-on-brand` for Astryx buttons). `sun` and `bright` are aqua, for dark surfaces only, never text on light. The home header is `brand`, the same as the footer. Lavender page, `sand` (royal 100) tiles, white search bar, `cta-soft` badges, `quiet` indigo 800 for secondary text. The bag logo and store name are red (`text-logo`), a brighter red on dark surfaces, where the bag itself is white (app icons: white bag on royal); Text needs 4.5:1.
 - Custom on purpose: `components/ui/sheet.tsx` (Motion bottom sheet) and `components/ui/tabs.tsx` (shared-element indicator). Reuse them.
 
 ## Visual direction
@@ -30,8 +30,8 @@ Where these rules disagree with a skill or with the generated block in `.claude/
 ## Layout
 
 - One fluid markup for every width; never separate mobile and desktop trees for data. Page content uses `container` from `components/shop/screen.tsx`. No phone-frame wrappers.
-- Storefront screens wrap in `Shell`: bottom nav below `md`, cream top bar (dark brown on home) with cart button from `md`. `Sheet` is a bottom sheet on phones and a right drawer from `md`.
-- Home category circles straddle the lower edge of the dark brown home header, half on each side, at every width.
+- Storefront screens wrap in `Shell`: bottom nav below `md`, lavender top bar (royal blue on home, like the footer) with cart button from `md`. `Sheet` is a bottom sheet on phones and a right drawer from `md`.
+- Home category circles straddle the lower edge of the `brand` home header, half on each side, at every width.
 - Home, top to bottom: categories, store intro hero, Populares row, offer box, second row, footer (rows scroll horizontally; filtering shows a grid).
 - Product grids: 2 columns, 3 at `md`, 4 at `lg`, 5 at `xl`.
 

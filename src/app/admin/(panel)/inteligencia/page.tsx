@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
-import { Bars, BRAND, ChartCard, ORANGE, SAND, Trend } from "@/components/admin/charts";
+import { Bars, BRAND, ChartCard, BRICK, SOFT, Trend } from "@/components/admin/charts";
 import { SortTable } from "@/components/admin/sort-table";
 import { AdminTitle, panel } from "@/components/admin/ui";
 import { Tabs } from "@/components/ui/tabs";
@@ -52,18 +52,18 @@ export default function InteligenciaPage() {
           <Bars name="Unidades" data={top.map((p) => ({ name: p.product.name, value: p.units }))} />
         </ChartCard>
         <ChartCard title="Facturación por producto" note="Los mismos productos">
-          <Bars name="Facturación" color={ORANGE} format={formatMoney} data={top.map((p) => ({ name: p.product.name, value: p.revenue }))} />
+          <Bars name="Facturación" color={BRICK} format={formatMoney} data={top.map((p) => ({ name: p.product.name, value: p.revenue }))} />
         </ChartCard>
         <ChartCard title="Ventas por día">
           <Trend data={data.daily} dataKey="revenue" name="Ventas" color={BRAND} format={formatMoney} />
         </ChartCard>
         <ChartCard title="Ticket promedio por día">
-          <Trend data={data.daily} dataKey="ticket" name="Ticket promedio" color={ORANGE} format={formatMoney} />
+          <Trend data={data.daily} dataKey="ticket" name="Ticket promedio" color={BRICK} format={formatMoney} />
         </ChartCard>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        {([["Entregas por chofer", "deliveries", String, BRAND], ["Productos llevados por chofer", "items", String, SAND], ["Liquidado por chofer", "paid", formatMoney, ORANGE]] as const).map(([title, key, format, color]) => (
+        {([["Entregas por chofer", "deliveries", String, BRAND], ["Productos llevados por chofer", "items", String, SOFT], ["Liquidado por chofer", "paid", formatMoney, BRICK]] as const).map(([title, key, format, color]) => (
           <ChartCard key={key} title={title}>
             <Bars name={title} color={color} format={format} data={data.drivers.map((d) => ({ name: d.driver.name, value: d[key] }))} />
           </ChartCard>
@@ -72,10 +72,10 @@ export default function InteligenciaPage() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <ChartCard title="Invitados vs. Mayoristas: facturación" note={data.channels.map((c) => `${c.name} ${c.share}%`).join(", ")}>
-          <Bars name="Facturación" format={formatMoney} colors={[BRAND, ORANGE]} data={data.channels.map((c) => ({ name: c.name, value: c.revenue }))} />
+          <Bars name="Facturación" format={formatMoney} colors={[BRAND, BRICK]} data={data.channels.map((c) => ({ name: c.name, value: c.revenue }))} />
         </ChartCard>
         <ChartCard title="Invitados vs. Mayoristas: pedidos" note="Cantidad de pedidos">
-          <Bars name="Pedidos" colors={[BRAND, ORANGE]} data={data.channels.map((c) => ({ name: c.name, value: c.orders }))} />
+          <Bars name="Pedidos" colors={[BRAND, BRICK]} data={data.channels.map((c) => ({ name: c.name, value: c.orders }))} />
         </ChartCard>
       </div>
 
