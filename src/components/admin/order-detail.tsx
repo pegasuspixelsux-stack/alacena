@@ -29,10 +29,10 @@ function Detail({ order }: { order: Order }) {
   return (
     <div className="flex flex-col gap-5 text-sm">
       <p className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
+        <span className="rounded-full bg-cta-soft px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
         <span className="text-quiet">{order.channel === "wholesale" ? "Mayorista" : "Invitado"}, {formatWhen(order.createdAt)}</span>
       </p>
-      {order.issueReason && <p className="rounded-xl bg-brand-soft p-3 font-semibold">Motivo: {order.issueReason}</p>}
+      {order.issueReason && <p className="rounded-xl bg-cta-soft p-3 font-semibold">Motivo: {order.issueReason}</p>}
 
       <div className="flex flex-col gap-2">
         {moves.filter((to) => to !== "problema").map((to, i) => (

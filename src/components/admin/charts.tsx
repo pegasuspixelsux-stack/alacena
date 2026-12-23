@@ -4,7 +4,8 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, LabelList, Respons
 import { panel } from "@/components/admin/ui";
 
 export const BRAND = "var(--color-brand)";
-export const INK = "var(--color-ink)";
+export const ORANGE = "var(--accent-orange)";
+export const SAND = "var(--chart-sand)";
 const axis = { fontSize: 12, fill: "var(--color-quiet)" };
 const tooltip = { borderRadius: 12, border: "1px solid var(--color-line)", fontSize: 13 };
 
@@ -21,14 +22,14 @@ export function ChartCard({ title, note, children }: { title: string; note?: str
 }
 
 /** Horizontal bars with the value written at the end of each, so nothing depends on color or hover. */
-export function Bars({ data, name, format = String, colors }: { data: { name: string; value: number }[]; name: string; format?: (v: number) => string; colors?: string[] }) {
+export function Bars({ data, name, format = String, color = BRAND, colors }: { data: { name: string; value: number }[]; name: string; format?: (v: number) => string; color?: string; colors?: string[] }) {
   return (
     <ResponsiveContainer width="100%" height={data.length * 36 + 8} initialDimension={{ width: 300, height: 200 }}>
       <BarChart data={data} layout="vertical" margin={{ top: 0, right: 72, bottom: 0, left: 0 }}>
         <XAxis type="number" hide />
         <YAxis type="category" dataKey="name" width={104} tick={axis} tickLine={false} axisLine={false} interval={0} />
-        <Tooltip cursor={{ fill: "var(--color-brand-soft)" }} contentStyle={tooltip} formatter={(v) => [format(Number(v)), name]} />
-        <Bar dataKey="value" fill={BRAND} radius={[0, 4, 4, 0]} barSize={18} isAnimationActive={false}>
+        <Tooltip cursor={{ fill: "var(--color-sand)" }} contentStyle={tooltip} formatter={(v) => [format(Number(v)), name]} />
+        <Bar dataKey="value" fill={color} radius={[0, 4, 4, 0]} barSize={18} isAnimationActive={false}>
           {colors && data.map((d, i) => <Cell key={d.name} fill={colors[i]} />)}
           <LabelList dataKey="value" position="right" formatter={(v) => format(Number(v))} style={{ fontSize: 12, fontWeight: 600, fill: "var(--color-ink)" }} />
         </Bar>

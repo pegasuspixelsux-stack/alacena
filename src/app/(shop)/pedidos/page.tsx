@@ -30,7 +30,7 @@ export default function PedidosPage() {
       <div className={container}>
         <PageTitle title="Mis pedidos" backHref="/" />
         {!account && (
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-soft p-4">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-cta-soft p-4">
             <p className="text-sm">Como invitado ves solo tus pedidos en curso. El historial es para clientes mayoristas.</p>
             <Button label="Soy mayorista" variant="primary" href="/login?next=/pedidos" />
           </div>
@@ -48,7 +48,7 @@ export default function PedidosPage() {
             <Link key={order.id} href={`/pedido/${order.id}`} className="press block rounded-2xl bg-card p-4 shadow-card">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="font-bold">Pedido {order.id}</h2>
-                <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
+                <span className="rounded-full bg-cta-soft px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
               </div>
               <p className="mt-2 truncate text-sm text-quiet">{order.items.map((i) => i.name).join(", ")}</p>
               <div className="mt-3 flex justify-between text-sm">

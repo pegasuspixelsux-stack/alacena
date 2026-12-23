@@ -69,7 +69,7 @@ export default function CheckoutPage() {
                   {saved.length > 1 && (
                     <div role="group" aria-label="Direcciones guardadas" className="flex flex-wrap gap-2">
                       {saved.map((a) => (
-                        <Button key={a.id} label={a.line} size="sm" variant={a.line === address ? "primary" : "secondary"} onClick={() => setForm({ ...form, address: a.line, references: a.references })} />
+                        <Button key={a.id} label={a.line} size="sm" variant="secondary" aria-pressed={a.line === address} className={a.line === address ? "border-2 border-cta bg-cta-soft" : ""} onClick={() => setForm({ ...form, address: a.line, references: a.references })} />
                       ))}
                     </div>
                   )}

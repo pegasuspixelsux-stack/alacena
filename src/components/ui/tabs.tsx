@@ -3,7 +3,7 @@
 import { useId, useRef } from "react";
 import { motion } from "motion/react";
 
-/** Segmented tabs whose green indicator is one shared element that slides between options. */
+/** Segmented tabs whose forest-green indicator is one shared element that slides between options. */
 export function Tabs<T extends string>({
   label,
   options,
@@ -39,7 +39,7 @@ export function Tabs<T extends string>({
             aria-selected={isSelected}
             tabIndex={isSelected ? 0 : -1}
             onClick={() => onChange(option.id)}
-            className={`press relative min-h-11 flex-1 rounded-full px-2 py-1 text-xs leading-tight font-semibold sm:text-sm ${isSelected ? "text-ink" : "text-quiet"}`}
+            className={`press relative min-h-11 flex-1 rounded-full px-2 py-1 text-xs leading-tight font-semibold sm:text-sm ${isSelected ? "text-card" : "text-quiet"}`}
           >
             {isSelected && (
               <motion.span

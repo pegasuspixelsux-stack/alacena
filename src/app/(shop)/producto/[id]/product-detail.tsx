@@ -64,7 +64,7 @@ export function ProductDetail({ id }: { id: string }) {
         <div className="px-4 pt-5 sm:px-6 lg:col-span-6 lg:px-0 lg:pt-0">
           <div className="flex items-start justify-between gap-3">
             <h1 className="text-2xl font-extrabold lg:text-4xl">{product.name}</h1>
-            <p className="text-2xl font-extrabold tabular-nums lg:text-4xl">{formatMoney(unitPrice(product, discount))}</p>
+            <p className="text-2xl font-extrabold text-cta tabular-nums lg:text-4xl">{formatMoney(unitPrice(product, discount))}</p>
           </div>
           <p className="mt-1 text-sm text-quiet">{product.unit}, de {product.vendor}</p>
           <p className="text-sm text-quiet">EAN {product.ean}</p>
@@ -75,7 +75,7 @@ export function ProductDetail({ id }: { id: string }) {
             </p>
           )}
           {isWholesale && (
-            <p className="mt-4 rounded-2xl bg-brand-soft p-3 text-sm font-semibold">
+            <p className="mt-4 rounded-2xl bg-cta-soft p-3 text-sm font-semibold">
               Precio mayorista con {discount}% de descuento. Al detal: <s>{formatMoney(product.price)}</s>
             </p>
           )}

@@ -33,7 +33,7 @@ export function InstallGuide({ app }: { app: "choferes" | "tienda" }) {
         <p className="mt-2 text-sm text-quiet">
           Este acceso directo abre <strong>{name}</strong>.{" "}
           {/* Full load: each page carries its own manifest. */}
-          <a href={app === "choferes" ? "/instalar-app/tienda" : "/instalar-app"} className="font-semibold text-brand-text">
+          <a href={app === "choferes" ? "/instalar-app/tienda" : "/instalar-app"} className="font-semibold text-brand">
             {app === "choferes" ? "Prefiero el de la tienda" : "Soy chofer"}
           </a>
         </p>
@@ -42,7 +42,7 @@ export function InstallGuide({ app }: { app: "choferes" | "tienda" }) {
           <section className={card}>
             <h2 className="mb-2 flex items-center gap-2 text-lg font-bold"><MonitorDown size={20} />Android y computadora</h2>
             {isStandalone || result === "accepted" ? (
-              <p className="text-sm font-semibold text-brand-text">El acceso directo ya está instalado.</p>
+              <p className="text-sm font-semibold text-brand">El acceso directo ya está instalado.</p>
             ) : (
               <>
                 <p className="mb-4 text-sm text-quiet">En Chrome o Edge, tocá el botón y confirmá.</p>

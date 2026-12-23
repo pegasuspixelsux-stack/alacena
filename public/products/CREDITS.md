@@ -14,3 +14,5 @@ From Wikimedia Commons, public domain or CC0. Files are named by EAN-13.
 | 2000000000084 | zanahoria | CC0 | https://commons.wikimedia.org/wiki/File:CARROT.jpg |
 | 2000000000091 | pollo | CC0 | https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg |
 | 2000000000107 | naranja | CC0 | https://commons.wikimedia.org/wiki/File:Orange_Fruit_(Unsplash).jpg |
+
+`hero-fresas.png` is the home banner: the strawberry photo (2000000000039, CC0) with its background removed.

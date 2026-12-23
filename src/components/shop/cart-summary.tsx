@@ -7,6 +7,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { formatMoney } from "@/lib/format";
 import { useAuth } from "@/lib/auth-context";
 import { checkoutFee } from "@/lib/delivery";
+import { isLocalPhoto } from "@/components/shop/product-card";
 import { actions, cartLines, useStore } from "@/lib/store";
 
 export function useCart() {
@@ -32,11 +33,11 @@ export function CartLines() {
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             className="flex items-center gap-3 rounded-2xl bg-card p-2.5 shadow-card"
           >
-            <Image src={product.image} alt="" width={64} height={64} className="size-16 rounded-xl object-cover" />
+            <Image src={product.image} alt="" width={64} height={64} unoptimized={!isLocalPhoto(product.image)} className="size-16 rounded-xl object-cover" />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold">{product.name}</p>
-              <p className="text-sm font-bold">{formatMoney(price * quantity)}</p>
-              {price < product.price && <p className="text-xs font-semibold text-brand-text">Precio mayorista {formatMoney(price)} c/u</p>}
+              <p className="text-sm font-bold text-cta">{formatMoney(price * quantity)}</p>
+              {price < product.price && <p className="text-xs font-semibold text-brand">Precio mayorista {formatMoney(price)} c/u</p>}
             </div>
             <div className="flex items-center gap-2">
               <IconButton size="sm" label={`Quitar uno de ${product.name}`} icon={<Minus size={16} />} onClick={() => actions.setQuantity(product.id, quantity - 1)} />

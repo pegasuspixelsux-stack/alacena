@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Bell, Heart, House, ReceiptText, Search, ShoppingCart, User } from "lucide-react";
+import { Bell, Heart, House, ReceiptText, Search, ShoppingBag, ShoppingCart, User } from "lucide-react";
 import { Avatar } from "@astryxdesign/core/Avatar";
 import { Button } from "@astryxdesign/core/Button";
 import { CartLines, Totals, useCart } from "@/components/shop/cart-summary";
@@ -24,7 +24,7 @@ const links = [
   { id: "pedidos", href: "/pedidos", label: "Pedidos" },
 ] as const;
 
-const round = "press relative grid size-11 shrink-0 place-items-center rounded-full bg-card/10";
+const round = "press relative grid size-11 shrink-0 place-items-center rounded-full";
 
 function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; showOnMobile: boolean; hasSearch: boolean; onCart: () => void }) {
   const router = useRouter();
@@ -37,14 +37,21 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
     (o) => o.status !== "entregado" && (deviceOrderIds.includes(o.id) || (account && o.customerId === account.id)),
   );
 
+  // The home header is dark brown; every other screen keeps the cream one.
+  const isHome = active === "inicio";
+  const chip = isHome ? "bg-card/10" : "bg-sand";
+
   return (
-    <header className={`on-dark bg-ink pt-[env(safe-area-inset-top,0px)] text-card ${showOnMobile ? "" : "hidden md:block"}`}>
+    <header className={`pt-[env(safe-area-inset-top,0px)] ${isHome ? "on-dark bg-brown text-card" : "border-b border-line bg-canvas"} ${showOnMobile ? "" : "hidden md:block"}`}>
       <div className={`${container} flex flex-wrap items-center gap-x-3 gap-y-3 py-4 lg:gap-x-6`}>
-        <Link href="/" className="min-w-0 truncate text-2xl font-extrabold tracking-tight">{storeName}</Link>
+        <Link href="/" className={`flex min-w-0 items-center gap-2 text-2xl font-extrabold tracking-tight ${isHome ? "text-sun" : "text-cta"}`}>
+          <ShoppingBag size={26} strokeWidth={2.5} aria-hidden className="shrink-0" />
+          <span className="truncate">{storeName}</span>
+        </Link>
 
         <nav aria-label="Secciones" className="hidden gap-1 md:flex">
           {links.map((link) => (
-            <Link key={link.id} href={link.href} aria-current={active === link.id ? "page" : undefined} className={`press rounded-full px-3 py-2 text-sm font-semibold ${active === link.id ? "bg-card/10 text-card" : "text-card/70"}`}>
+            <Link key={link.id} href={link.href} aria-current={active === link.id ? "page" : undefined} className={`press rounded-full px-3 py-2 text-sm font-semibold ${active === link.id ? (isHome ? "bg-card/15" : "bg-brand text-card") : isHome ? "text-card/70" : "text-quiet"}`}>
               {link.label}
             </Link>
           ))}
@@ -52,22 +59,22 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
 
         <div className="ml-auto flex items-center gap-2 lg:order-last">
           {activeOrders.length > 0 && (
-            <button type="button" aria-label={`Notificaciones: ${activeOrders.length}`} onClick={() => setPanel("avisos")} className={round}>
+            <button type="button" aria-label={`Notificaciones: ${activeOrders.length}`} onClick={() => setPanel("avisos")} className={`${round} ${chip}`}>
               <Bell size={20} />
-              <span className="absolute top-2 right-2 size-2.5 rounded-full bg-brand" />
+              <span className="absolute top-2 right-2 size-2.5 rounded-full bg-cta" />
             </button>
           )}
           {account ? (
-            <button type="button" aria-label={`Cuenta de ${account.name}`} onClick={() => setPanel("cuenta")} className="press flex items-center gap-2 rounded-full bg-card/10 py-1 pr-3 pl-1 text-sm font-semibold">
+            <button type="button" aria-label={`Cuenta de ${account.name}`} onClick={() => setPanel("cuenta")} className={`press flex items-center gap-2 rounded-full ${chip} py-1 pr-3 pl-1 text-sm font-semibold`}>
               <span className="rounded-full bg-card text-ink">
                 <Avatar name={account.name} size="md" tooltip={false} />
               </span>
               <span className="max-w-32 truncate">Hola, {account.name}</span>
             </button>
           ) : (
-            <Link href="/login" className="press rounded-full bg-card/10 px-4 py-2.5 text-sm font-semibold">Ingresar</Link>
+            <Link href="/login" className={`press rounded-full ${chip} px-4 py-2.5 text-sm font-semibold`}>Ingresar</Link>
           )}
-          <button type="button" aria-label={`Abrir carrito: ${count}`} onClick={onCart} className="press hidden h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-bold text-ink md:flex">
+          <button type="button" aria-label={`Abrir carrito: ${count}`} onClick={onCart} className="press hidden h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-card hover:bg-cta-hover md:flex">
             <ShoppingCart size={18} />
             <span className="tabular-nums">{count}</span>
             <span className="tabular-nums">{formatMoney(subtotal)}</span>
@@ -83,7 +90,7 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
               if (active !== "inicio" && active !== "productos") router.push("/productos");
             }}
           >
-            <label className="flex h-12 items-center gap-3 rounded-full bg-card px-4 text-quiet focus-within:ring-2 focus-within:ring-brand">
+            <label className="flex h-12 items-center gap-3 rounded-full bg-sand px-4 text-quiet focus-within:ring-2 focus-within:ring-brand">
               <Search size={18} />
               <span className="sr-only">Buscar productos</span>
               <input type="search" enterKeyHint="search" value={query} onChange={(e) => setSearch(e.target.value)} placeholder="Busca café, frutas, carnes…" className="w-full min-w-0 bg-transparent text-ink outline-none" />
@@ -96,7 +103,7 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
         <ul className="flex flex-col gap-2">
           {activeOrders.map((o) => (
             <li key={o.id}>
-              <Button label={`Seguir pedido ${o.id}`} width="100%" href={`/pedido/${o.id}`} />
+              <Button label={`Seguir pedido ${o.id}`} width="100%" className="bg-brand text-card hover:bg-brand-hover" href={`/pedido/${o.id}`} />
             </li>
           ))}
         </ul>
@@ -124,8 +131,8 @@ function Header({ active, showOnMobile, hasSearch, onCart }: { active?: NavId; s
 
 function Item({ href, label, icon: Icon, isActive }: { href: string; label: string; icon: typeof House; isActive: boolean }) {
   return (
-    <Link href={href} aria-current={isActive ? "page" : undefined} className={`press flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold ${isActive ? "text-brand-text" : "text-quiet"}`}>
-      <Icon size={21} strokeWidth={isActive ? 2.5 : 2} />
+    <Link href={href} aria-current={isActive ? "page" : undefined} className={`press flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold ${isActive ? "text-brand" : "text-quiet"}`}>
+      <Icon className={isActive ? "text-cta" : undefined} size={21} strokeWidth={isActive ? 2.5 : 2} />
       {label}
     </Link>
   );
@@ -168,10 +175,10 @@ export function Shell({
             <Item href="/" label="Inicio" icon={House} isActive={active === "inicio"} />
             <Item href="/favoritos" label="Favoritos" icon={Heart} isActive={active === "favoritos"} />
             <button type="button" onClick={() => setOpen(true)} className="flex flex-col items-center gap-1 text-[0.6875rem] font-semibold">
-              <span className="press relative -mt-8 grid size-16 place-items-center rounded-full border-4 border-canvas bg-brand text-ink shadow-float">
+              <span className="press relative -mt-8 grid size-16 place-items-center rounded-full border-4 border-canvas bg-cta text-card shadow-float">
                 <ShoppingCart size={24} />
                 {count > 0 && (
-                  <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-action px-1 text-[0.6875rem] text-card tabular-nums">{count}</span>
+                  <span className="absolute -top-1 -right-1 grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-[0.6875rem] text-card tabular-nums">{count}</span>
                 )}
               </span>
               <span className="pb-2">Carrito</span>

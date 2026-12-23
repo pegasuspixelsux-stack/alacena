@@ -16,7 +16,6 @@ const columns: { title: string; links: { href: string; label: string; fullLoad?:
       { href: "/registro", label: "Registrarse" },
       { href: "/login?role=mayorista", label: "Acceso Mayoristas" },
       { href: "/registro", label: "Inscribirse como Mayorista" },
-      { href: "/admin", label: "Acceso Administrador" },
     ],
   },
   {
@@ -34,31 +33,34 @@ const columns: { title: string; links: { href: string; label: string; fullLoad?:
       { href: "/ayuda", label: "Centro de Ayuda" },
       { href: "/preguntas-frecuentes", label: "Preguntas Frecuentes" },
       { href: whatsapp, label: "Contacto / WhatsApp", fullLoad: true },
-      { href: "/terminos", label: "Términos y Condiciones" },
-      { href: "/privacidad", label: "Política de Privacidad" },
     ],
   },
 ];
 
-const linkClass = "inline-flex min-h-9 items-center text-sm text-slate-link transition-colors hover:text-brand";
+const legal = [
+  { href: "/terminos", label: "Términos y Condiciones" },
+  { href: "/privacidad", label: "Política de Privacidad" },
+  { href: "/admin", label: "Acceso Administrador" },
+];
+
+const linkClass = "inline-flex min-h-9 items-center text-sm text-footer-link transition-colors hover:text-bright hover:underline";
 
 export function Footer() {
   const { storeName } = useStore();
   return (
-    <footer className="on-dark bg-ink text-card">
-      {/* Extra room on phones so the fixed bottom bar never covers the last links. */}
-      <div className={`${container} grid grid-cols-1 gap-8 pt-10 pb-28 sm:grid-cols-2 md:pb-12 lg:grid-cols-4`}>
-        <div>
-          <p className="flex items-center gap-2 text-xl font-extrabold">
-            <span className="grid size-10 place-items-center rounded-xl bg-brand text-ink"><ShoppingBag size={20} /></span>
+    <footer className="on-dark bg-brand text-card">
+      <div className={`${container} grid grid-cols-2 gap-x-4 gap-y-8 pt-10 pb-8 lg:grid-cols-4 lg:gap-x-8`}>
+        <div className="col-span-2 lg:col-span-1">
+          <p className="flex items-center gap-2 text-xl font-extrabold text-sun">
+            <ShoppingBag size={24} strokeWidth={2.5} aria-hidden />
             {storeName}
           </p>
-          <p className="mt-3 text-sm text-slate-link">{storeConfig.tagline}</p>
-          <ul className="mt-3 text-sm text-slate-link">
+          <p className="mt-3 text-sm text-footer-link">{storeConfig.tagline}</p>
+          <ul className="mt-3 text-sm text-footer-link">
             <li className="flex min-h-9 items-center gap-2"><Phone size={16} />{storeConfig.supportPhone}</li>
             <li className="flex min-h-9 items-center gap-2"><Mail size={16} />{storeConfig.supportEmail}</li>
           </ul>
-          <a href={whatsapp} className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-sm font-bold text-ink">
+          <a href={whatsapp} className="press mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-cta px-4 text-sm font-bold text-card hover:bg-cta-hover">
             <MessageCircle size={18} />
             Escríbenos
           </a>
@@ -79,6 +81,14 @@ export function Footer() {
             </ul>
           </nav>
         ))}
+      </div>
+      {/* Extra room on phones so the fixed bottom bar never covers the last links. */}
+      <div className={`${container} pb-28 md:pb-10`}>
+        <nav aria-label="Legal y administración" className="flex flex-wrap justify-center gap-x-6 border-t border-card/15 pt-4 lg:justify-start">
+          {legal.map((link) => (
+            <Link key={link.href} href={link.href} className={linkClass}>{link.label}</Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );

@@ -46,8 +46,8 @@ function BidTable({ order }: { order: Order }) {
                 const driver = drivers.find((d) => d.id === bid.driverId);
                 const isBest = bid.id === recommended?.id;
                 return (
-                  <tr key={bid.id} className={`border-b border-line last:border-0 ${isBest ? "bg-brand-soft" : ""}`}>
-                    <td className="py-2 pl-3 font-bold">{driver?.name}{isBest && <span className="block text-xs font-semibold text-brand-text">Recomendada</span>}</td>
+                  <tr key={bid.id} className={`border-b border-line last:border-0 ${isBest ? "bg-cta-soft" : ""}`}>
+                    <td className="py-2 pl-3 font-bold">{driver?.name}{isBest && <span className="block text-xs font-semibold text-brand">Recomendada</span>}</td>
                     <td>{formatMoney(bid.proposedRate)}</td>
                     <td>{bid.estimatedMinutes} min</td>
                     <td>{driver?.rating}</td>

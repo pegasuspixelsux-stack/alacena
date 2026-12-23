@@ -12,7 +12,7 @@ function Sheet({ id }: { id: string }) {
   const driver = drivers.find((d) => d.id === order.driverId);
 
   return (
-    <main className="mx-auto min-h-dvh max-w-3xl bg-card p-6 text-black print:max-w-none print:p-0">
+    <main className="print-bw mx-auto min-h-dvh max-w-3xl bg-card p-6 text-black print:max-w-none print:p-0">
       <div className="mb-6 flex justify-between gap-3 print:hidden">
         <Button label="Volver a Pedidos" href="/admin/pedidos" />
         <Button label="Imprimir" variant="primary" onClick={() => window.print()} />

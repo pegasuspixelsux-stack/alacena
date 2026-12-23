@@ -7,7 +7,7 @@ export function InfoPage({ title, note, sections }: { title: string; note?: stri
       <div className={container}>
         <PageTitle title={title} backHref="/" />
         <div className="max-w-2xl">
-          {note && <p className="mb-6 rounded-2xl bg-brand-soft p-4 text-sm font-semibold">{note}</p>}
+          {note && <p className="mb-6 rounded-2xl bg-sand p-4 text-sm font-semibold">{note}</p>}
           {sections.map((section) => (
             <section key={section.heading} className="mb-6">
               <h2 className="mb-1 text-lg font-bold">{section.heading}</h2>

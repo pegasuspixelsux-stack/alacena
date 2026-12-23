@@ -26,13 +26,13 @@ export default function DriverRegistroPage() {
 
   return (
     <main className="min-h-dvh">
-      <header className="on-dark bg-ink pt-[env(safe-area-inset-top,0px)] text-card">
+      <header className="on-dark bg-brand pt-[env(safe-area-inset-top,0px)] text-card">
         <div className={`${container} py-6`}>
           <h1 className="text-2xl font-extrabold">Inscribirse como Chofer</h1>
         </div>
       </header>
       <div className={`${container} py-6`}>
-        <div className="mx-auto mb-4 flex max-w-md flex-col gap-4 rounded-2xl bg-brand-soft p-5 text-sm">
+        <div className="mx-auto mb-4 flex max-w-md flex-col gap-4 rounded-2xl bg-sand p-5 text-sm">
           <section>
             <h2 className="font-bold">Sos independiente</h2>
             <ul className="mt-1 list-disc pl-5">
@@ -66,7 +66,7 @@ export default function DriverRegistroPage() {
               <TextInput label="Tipo de vehículo" placeholder="Moto, bicicleta, auto…" value={form.vehicle} onChange={(vehicle) => setForm({ ...form, vehicle })} />
               <TextInput label="Placa" description="Si no tiene, escribe “Sin placa”." autoCapitalize="characters" value={form.plate} onChange={(plate) => setForm({ ...form, plate })} />
               <Button type="submit" label="Enviar solicitud" variant="primary" size="lg" width="100%" isDisabled={!isValid} />
-              <Link href="/" className="text-center text-sm font-semibold text-brand-text">Volver a la tienda</Link>
+              <Link href="/" className="text-center text-sm font-semibold text-brand">Volver a la tienda</Link>
             </form>
           )}
         </div>

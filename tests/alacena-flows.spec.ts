@@ -53,15 +53,19 @@ for (const viewport of viewports) {
     await expect(page.getByText(/Hola,/)).toHaveCount(0);
     await expect(bottomNav).toBeVisible({ visible: isMobile });
     await expect(topNav).toBeVisible({ visible: !isMobile });
+    // Home shows swipeable rows; the grid lives in the catalog.
+    await expect(page.getByTestId("product-row")).toHaveCount(2);
+    await open(page, "/productos");
     const columns = await page.getByTestId("product-grid").evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(" ").length);
     expect(columns).toBe(viewport.columns);
+    await open(page, "/");
 
-    // The category circles straddle the navy surface: its lower edge crosses their middle.
+    // The category circles straddle the header surface: its lower edge crosses their middle.
     const circle = (await page.getByTestId("category-circle").first().boundingBox())!;
-    const surface = (await page.locator("[aria-hidden].bg-ink").boundingBox())!;
+    const surface = (await page.locator("[aria-hidden].bg-brown").boundingBox())!;
     expect(Math.abs(surface.y + surface.height - (circle.y + circle.height / 2))).toBeLessThanOrEqual(2);
 
-    for (const [path, name] of [["/", "inicio"], ["/producto/1", "producto"], ["/carrito", "carrito"], ["/pedidos", "pedidos"]]) {
+    for (const [path, name] of [["/", "inicio"], ["/productos", "productos"], ["/producto/1", "producto"], ["/carrito", "carrito"], ["/pedidos", "pedidos"]]) {
       if (path === "/carrito") {
         await open(page, "/");
         await page.getByRole("button", { name: "Agregar Aguacate Hass al carrito" }).click();

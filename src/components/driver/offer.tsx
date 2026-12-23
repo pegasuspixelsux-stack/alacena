@@ -21,13 +21,13 @@ export function Offer({ order, pay, minutes, onAccept, onReject }: { order: Orde
         transition={{ type: "spring", duration: 0.45, bounce: 0.2 }}
         className="w-full max-w-md rounded-3xl bg-card p-5 text-center shadow-card sm:p-7"
       >
-        <p className="text-sm font-bold text-brand-text">¡Nuevo pedido para vos!</p>
+        <p className="text-sm font-bold text-brand">¡Nuevo pedido para vos!</p>
         <p className="mt-2 text-6xl font-extrabold tracking-tight tabular-nums">{formatMoney(pay)}</p>
         <p className="mt-1 text-quiet">
           Es tuyo por unos {minutes} min de viaje
         </p>
 
-        <dl className="mt-5 flex flex-col gap-2 rounded-2xl bg-brand-soft p-4 text-left text-sm">
+        <dl className="mt-5 flex flex-col gap-2 rounded-2xl bg-sand p-4 text-left text-sm">
           <div className="flex items-center gap-2"><Store size={18} aria-hidden /><dt className="sr-only">Retiro</dt><dd className="font-semibold">{order.pickupStore}</dd></div>
           <div className="flex items-center gap-2"><MapPin size={18} aria-hidden /><dt className="sr-only">Entrega</dt><dd>{order.deliveryZone}, a {order.distanceKm} km</dd></div>
           <div className="text-quiet"><dt className="sr-only">Contenido</dt><dd>Pedido {order.id}, {formatItems(items)}</dd></div>
@@ -37,12 +37,12 @@ export function Offer({ order, pay, minutes, onAccept, onReject }: { order: Orde
           {!isReduced && (
             <motion.span
               aria-hidden
-              className="absolute inset-0 rounded-3xl bg-brand"
+              className="absolute inset-0 rounded-3xl bg-cta"
               animate={{ opacity: [0.45, 0], transform: ["scale(1)", "scale(1.12)"] }}
               transition={{ duration: 1.6, ease: "easeOut", repeat: Infinity }}
             />
           )}
-          <button type="button" onClick={onAccept} className="press relative flex h-28 w-full items-center justify-center gap-3 rounded-3xl bg-brand text-4xl font-extrabold text-ink">
+          <button type="button" onClick={onAccept} className="press relative flex h-28 w-full items-center justify-center gap-3 rounded-3xl bg-cta text-4xl font-extrabold text-card hover:bg-cta-hover">
             <Check size={36} strokeWidth={3} aria-hidden />
             Aceptar
           </button>

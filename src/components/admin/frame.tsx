@@ -29,17 +29,17 @@ function Frame({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <aside className="on-dark flex flex-col gap-4 bg-ink p-4 text-card lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
-        <Link href="/" className="text-xl font-extrabold">{storeName}</Link>
+      <aside className="flex flex-col gap-4 border-b border-line bg-card p-4 lg:border-r lg:border-b-0 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto">
+        <Link href="/" className="text-xl font-extrabold text-cta">{storeName}</Link>
         <nav aria-label="Secciones del panel" className="no-scrollbar flex gap-1 overflow-x-auto lg:flex-col">
           {sections.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className={`${item} ${pathname === href ? "bg-brand text-ink" : "text-card/70"}`}>
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} className={`${item} ${pathname === href ? "bg-brand text-card" : "text-quiet"}`}>
               <Icon size={18} />
               {label}
             </Link>
           ))}
         </nav>
-        <button type="button" onClick={signOutAdmin} className={`${item} text-card/70 lg:mt-auto`}>
+        <button type="button" onClick={signOutAdmin} className={`${item} text-quiet lg:mt-auto`}>
           <LogOut size={18} />
           Cerrar sesión
         </button>

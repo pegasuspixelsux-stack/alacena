@@ -12,7 +12,7 @@ Where these rules disagree with a skill or with the generated block in `.claude/
 - Pre-built CSS plus theme provider. No StyleX build plugin, Babel or PostCSS setup.
 - Brand tokens are CSS custom properties in `src/app/globals.css`. No literal colors in components. Override with `className` and Tailwind; don't wrap or fork components.
 - Layout may use semantic HTML with Tailwind: the Astryx "no div" and "start from a template" rules do not apply to this bespoke mobile design.
-- Ink text on the emerald accent. White on `#2EC46B` fails contrast. For green text use `text-brand-text`.
+- Palette: forest `brand` (structure, hero, footer, active nav) with white text; orange `cta` (actions, prices; `#C2410C`) with white text. `bright` (`#F06423`, only 3.2:1 with white) is for icons, lines and charts, never behind or as small text. `sun` yellow is the logo on dark surfaces. Dark brown `brown` is the home header. Cream page, `sand` tiles and search, `cta-soft` badges.
 - Custom on purpose: `components/ui/sheet.tsx` (Motion bottom sheet) and `components/ui/tabs.tsx` (shared-element indicator). Reuse them.
 
 ## Visual direction
@@ -30,8 +30,9 @@ Where these rules disagree with a skill or with the generated block in `.claude/
 ## Layout
 
 - One fluid markup for every width; never separate mobile and desktop trees for data. Page content uses `container` from `components/shop/screen.tsx`. No phone-frame wrappers.
-- Storefront screens wrap in `Shell`: bottom nav below `md`, navy top bar with cart button from `md`. `Sheet` is a bottom sheet on phones and a right drawer from `md`.
-- Home category circles straddle the lower edge of the navy header, half on each side, at every width.
+- Storefront screens wrap in `Shell`: bottom nav below `md`, cream top bar (dark brown on home) with cart button from `md`. `Sheet` is a bottom sheet on phones and a right drawer from `md`.
+- Home category circles straddle the lower edge of the dark brown home header, half on each side, at every width.
+- Home, top to bottom: categories, store intro hero, Populares row, offer box, second row, footer (rows scroll horizontally; filtering shows a grid).
 - Product grids: 2 columns, 3 at `md`, 4 at `lg`, 5 at `xl`.
 
 ## Store, access and catalog

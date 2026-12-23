@@ -29,7 +29,7 @@ export function LoginForm({
   const [hasFailed, setFailed] = useState(false);
 
   return (
-    <main className="on-dark flex min-h-dvh flex-col justify-end bg-ink md:items-center md:justify-center md:p-8">
+    <main className="on-dark flex min-h-dvh flex-col justify-end bg-brand md:items-center md:justify-center md:p-8">
       <div className="w-full md:max-w-md">
         <div className="px-6 pt-[calc(3rem+env(safe-area-inset-top,0px))] pb-10 text-card md:pt-0">
           <h1 className="text-4xl leading-tight font-extrabold tracking-tight">{title}</h1>
@@ -49,9 +49,9 @@ export function LoginForm({
           <Button type="submit" label="Entrar" variant="primary" size="lg" width="100%" />
           <p className="text-sm text-quiet">{hint}</p>
           {registerLink && (
-            <Link href={registerLink.href} className="text-center text-sm font-semibold text-brand-text">{registerLink.label}</Link>
+            <Link href={registerLink.href} className="text-center text-sm font-semibold text-brand">{registerLink.label}</Link>
           )}
-          <Link href="/" className="text-center text-sm font-semibold text-brand-text">Volver a la tienda</Link>
+          <Link href="/" className="text-center text-sm font-semibold text-brand">Volver a la tienda</Link>
         </form>
       </div>
     </main>

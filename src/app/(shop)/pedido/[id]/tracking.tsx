@@ -63,19 +63,19 @@ export function Tracking({ id }: { id: string }) {
               )}
             </section>
 
-            <section aria-label="Estado" className="rounded-2xl bg-card p-5 shadow-card">
-              <p className="mb-5 inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</p>
+            <section aria-label="Estado" className="on-dark rounded-2xl bg-brand p-5 text-card shadow-card">
+              <p className="mb-5 inline-block rounded-full bg-cta px-3 py-1 text-xs font-bold text-card">{statusLabel[order.status]}</p>
               {order.status === "problema" && <p className="mb-5 text-sm font-semibold">{order.issueReason}</p>}
           <ol>
             {steps.map((step, index) => {
               const done = index <= current;
               return (
                 <li key={step} aria-current={index === current ? "step" : undefined} className="relative flex gap-4 pb-7 last:pb-0">
-                  {index < steps.length - 1 && <span aria-hidden className={`absolute top-6 bottom-0 left-[0.6875rem] border-l-2 border-dotted ${index < current ? "border-brand" : "border-line"}`} />}
-                  <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-full ${done ? "bg-brand" : "border-2 border-line bg-card"}`}>
-                    {done && <Check size={14} strokeWidth={3} />}
+                  {index < steps.length - 1 && <span aria-hidden className={`absolute top-6 bottom-0 left-[0.6875rem] border-l-2 border-dotted ${index < current ? "border-bright" : "border-card/30"}`} />}
+                  <span aria-hidden className={`grid size-6 shrink-0 place-items-center rounded-full ${done ? "bg-bright" : "border-2 border-card/40"}`}>
+                    {done && <Check size={14} strokeWidth={3} className="text-ink" />}
                   </span>
-                  <span className={`text-sm font-semibold ${done ? "" : "text-quiet"}`}>{step}</span>
+                  <span className={`text-sm font-semibold ${done ? "" : "text-card/70"}`}>{step}</span>
                 </li>
               );
             })}

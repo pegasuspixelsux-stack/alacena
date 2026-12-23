@@ -41,7 +41,7 @@ function RateForm() {
           isIntegerOnly
         />
         <Button type="submit" label="Guardar" variant="primary" size="lg" width="100%" isDisabled={rate <= 0} />
-        <p role="status" className="text-sm font-semibold text-brand-text">{isSaved ? `Guardado: ${formatMoney(rate)} por envío.` : ""}</p>
+        <p role="status" className="text-sm font-semibold text-brand">{isSaved ? `Guardado: ${formatMoney(rate)} por envío.` : ""}</p>
       </form>
     </main>
   );

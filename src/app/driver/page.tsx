@@ -88,7 +88,7 @@ function Earnings({ driverId }: { driverId: string }) {
               </div>
               <div className="text-right">
                 <p className="font-bold tabular-nums">{formatMoney(payout.total)}</p>
-                <p className="text-xs font-semibold text-brand-text">Pagado</p>
+                <p className="text-xs font-semibold text-brand">Pagado</p>
               </div>
             </li>
           ))}
@@ -143,13 +143,13 @@ function Dashboard() {
 
   return (
     <main className="min-h-dvh pb-8">
-      <header className="on-dark bg-ink pt-[env(safe-area-inset-top,0px)] text-card">
+      <header className="border-b border-line bg-canvas pt-[env(safe-area-inset-top,0px)]">
         <div className={`${container} flex items-center gap-3 py-4`}>
-          <span className="rounded-full bg-card text-ink">
+          <span className="rounded-full bg-card">
             <Avatar name={driver.name} size="lg" tooltip={false} />
           </span>
           <h1 className="min-w-0 flex-1 truncate text-lg font-bold md:text-2xl">Hola, {driver.name.split(" ")[0]}</h1>
-          <button type="button" aria-label="Cerrar sesión" className="press grid size-11 place-items-center rounded-full bg-card/10" onClick={signOutDriver}>
+          <button type="button" aria-label="Cerrar sesión" className="press grid size-11 place-items-center rounded-full bg-sand" onClick={signOutDriver}>
             <LogOut size={18} />
           </button>
         </div>
@@ -189,7 +189,7 @@ function Dashboard() {
 
           <Link href="/driver/tarifas" className="press flex items-center justify-between gap-3 rounded-2xl bg-card p-4 text-sm shadow-card">
             <span>Tu tarifa fija: <strong className="tabular-nums">{formatMoney(driver.flatRateUpTo15Km)}</strong></span>
-            <span className="font-semibold text-brand-text">Cambiar</span>
+            <span className="font-semibold text-brand">Cambiar</span>
           </Link>
 
           <section aria-label="Mis Ofertas / En Curso" className={`flex flex-col gap-3 ${onlyOn("mias")}`}>
@@ -198,10 +198,10 @@ function Dashboard() {
             {assigned.map((order) => {
               const step = nextStep[order.status];
               return (
-                <article key={order.id} className="rounded-2xl border-2 border-brand bg-card p-4 shadow-card">
+                <article key={order.id} className="rounded-2xl border-2 border-cta bg-card p-4 shadow-card">
                   <div className="flex items-center justify-between gap-3">
                     <h2 className="font-bold">Pedido {order.id}</h2>
-                    <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
+                    <span className="rounded-full bg-cta-soft px-3 py-1 text-xs font-bold">{statusLabel[order.status]}</span>
                   </div>
                   <Route order={order} />
                   <p className="mt-2 text-sm text-quiet">{order.customerName}, {order.address}</p>

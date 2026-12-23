@@ -20,27 +20,39 @@
 [data-astryx-theme] {
   color-scheme: light;
 
-  --brand-ink: #0f172a;
-  --brand-action: #111827;
-  --brand-green: #2ec46b;
-  --brand-green-text: #15803d;
-  --brand-green-soft: #e7f8ee;
-  --brand-canvas: #f8f9fa;
-  --brand-surface: #ffffff;
-  --brand-muted: #586174;
-  --brand-line: #e6e8ec;
-  --brand-amber: #f5a524;
-  --brand-slate: #94a3b8;
+  --brand-green: #1b4d3e;
+  --brand-green-hover: #143b2f;
+  --accent-orange: #f06423;
+  --accent-orange-hover: #d9531a;
+  /* Buttons and orange text: deep enough for white text and for reading on white (5.2:1). */
+  --accent-orange-strong: #c2410c;
+  --accent-orange-strong-hover: #9f350a;
+  --brand-yellow: #ffd21f;
+  --accent-orange-soft: #fdece3;
+  --bg-cream: #faf7f2;
+  --surface-sand: #f2ece1;
+  --surface-brown: #3b2a20;
+  --surface-white: #ffffff;
+  --text-primary: #1e2421;
+  --text-muted: #6b726e;
+  --line: #e8e0d2;
+  --footer-link: #e2dfd9;
+  --chart-sand: #d9cbb8;
+  --star: #f5a524;
 
-  --color-text-primary: var(--brand-ink);
-  --color-accent: var(--brand-green);
-  --color-on-accent: var(--brand-ink);
-  --color-text-accent: var(--brand-green-text);
-  --color-icon-accent: var(--brand-green-text);
-  --color-accent-muted: var(--brand-green-soft);
-  --color-background-body: var(--brand-canvas);
-  --color-background-surface: var(--brand-surface);
-  --color-background-card: var(--brand-surface);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-muted);
+  --color-icon-primary: var(--text-primary);
+  --color-icon-secondary: var(--text-muted);
+  --color-border: var(--line);
+  --color-accent: var(--accent-orange-strong);
+  --color-on-accent: var(--surface-white);
+  --color-text-accent: var(--brand-green);
+  --color-icon-accent: var(--brand-green);
+  --color-accent-muted: var(--accent-orange-soft);
+  --color-background-body: var(--bg-cream);
+  --color-background-surface: var(--surface-white);
+  --color-background-card: var(--surface-white);
 
   --font-family-body: var(--font-jakarta), system-ui, sans-serif;
   --font-family-heading: var(--font-jakarta), system-ui, sans-serif;
@@ -50,19 +62,24 @@
 }
 
 @theme inline {
-  --color-ink: var(--brand-ink);
-  --color-action: var(--brand-action);
+  --color-ink: var(--text-primary);
   --color-brand: var(--brand-green);
-  --color-brand-text: var(--brand-green-text);
-  --color-brand-soft: var(--brand-green-soft);
-  --color-canvas: var(--brand-canvas);
-  --color-card: var(--brand-surface);
-  --color-quiet: var(--brand-muted);
-  --color-line: var(--brand-line);
-  --color-star: var(--brand-amber);
-  --color-slate-link: var(--brand-slate);
-  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -12px rgb(15 23 42 / 0.12);
-  --shadow-float: 0 12px 28px -10px rgb(15 23 42 / 0.35);
+  --color-brand-hover: var(--brand-green-hover);
+  --color-cta: var(--accent-orange-strong);
+  --color-cta-hover: var(--accent-orange-strong-hover);
+  --color-bright: var(--accent-orange);
+  --color-sun: var(--brand-yellow);
+  --color-cta-soft: var(--accent-orange-soft);
+  --color-canvas: var(--bg-cream);
+  --color-sand: var(--surface-sand);
+  --color-brown: var(--surface-brown);
+  --color-card: var(--surface-white);
+  --color-quiet: var(--text-muted);
+  --color-line: var(--line);
+  --color-star: var(--star);
+  --color-footer-link: var(--footer-link);
+  --shadow-card: 0 1px 2px rgb(30 36 33 / 0.05), 0 8px 24px -12px rgb(30 36 33 / 0.12);
+  --shadow-float: 0 12px 28px -10px rgb(30 36 33 / 0.3);
 }
 
 html {
@@ -75,8 +92,8 @@ body {
   overflow-x: clip;
 }
 body {
-  background: var(--brand-canvas);
-  color: var(--brand-ink);
+  background: var(--bg-cream);
+  color: var(--text-primary);
   font-family: var(--font-family-body);
 }
 h1,
@@ -102,16 +119,24 @@ button,
   -webkit-user-select: none;
 }
 :focus-visible {
-  outline: 2px solid var(--brand-green-text);
+  outline: 2px solid var(--brand-green);
   outline-offset: 2px;
 }
-/* The theme colors headings dark; on the navy header they follow the surface. */
+/* The theme colors headings dark; on green surfaces they follow the surface. */
 .on-dark h1,
 .on-dark h2 {
   color: inherit;
 }
 .on-dark :focus-visible {
-  outline-color: var(--brand-green);
+  outline-color: var(--accent-orange);
+}
+/* The pick list prints in black ink only, whatever the theme colors headings. */
+@media print {
+  .print-bw,
+  .print-bw * {
+    color: #000 !important;
+    border-color: #000 !important;
+  }
 }
 
 .press {
